@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "989084731011",
+    "project_id": "trichoscopapp",
+    "storage_bucket": "trichoscopapp.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:989084731011:android:795ad893bedfc87ee73db6",
+        "android_client_info": {
+          "package_name": "dev.diego.app.caren"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "989084731011-72ntakjgf8u3ms1tmu9i8ouaacdkojel.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7kEd_RjYnTGSmt4pM2QWQeJTbfwGT_k8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "989084731011-72ntakjgf8u3ms1tmu9i8ouaacdkojel.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
