@@ -39,11 +39,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBKwFU7zJDteVtv5KWGdXxAWpRCUDUr39E',
-    appId: '1:989084731011:ios:25adb926e2afbb8be73db6',
+    appId: '1:989084731011:ios:12541c73ff2fe35ee73db6',
     messagingSenderId: '989084731011',
     projectId: 'trichoscopapp',
     databaseURL: 'https://trichoscopapp-default-rtdb.firebaseio.com',
     storageBucket: 'trichoscopapp.appspot.com',
-    iosBundleId: 'dev.diego.app.caren',
+    iosBundleId: 'com.caren.trichoscopapp',
   );
 }
