@@ -21,10 +21,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'Configuração iOS não incluída (faltava GoogleService-Info.plist). '
-          'Rode `flutterfire configure` para gerá-la.',
-        );
+        return ios;
       default:
         throw UnsupportedError(
           'DefaultFirebaseOptions não configurado para esta plataforma.',
@@ -38,5 +35,15 @@ class DefaultFirebaseOptions {
     messagingSenderId: '989084731011',
     projectId: 'trichoscopapp',
     storageBucket: 'trichoscopapp.appspot.com',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyBKwFU7zJDteVtv5KWGdXxAWpRCUDUr39E',
+    appId: '1:989084731011:ios:25adb926e2afbb8be73db6',
+    messagingSenderId: '989084731011',
+    projectId: 'trichoscopapp',
+    databaseURL: 'https://trichoscopapp-default-rtdb.firebaseio.com',
+    storageBucket: 'trichoscopapp.appspot.com',
+    iosBundleId: 'dev.diego.app.caren',
   );
 }
