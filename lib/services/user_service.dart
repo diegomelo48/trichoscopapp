@@ -7,20 +7,17 @@ const List<String> kEstados = [
   'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO',
   'RR', 'SC', 'SP', 'SE', 'TO', 'DF',
 ];
-const List<String> kSexos = ['Sexo', 'Masculino', 'Feminino'];
 
 class UserProfileData {
   final String username;
   final String crm;
   final String estado;
-  final String sexo;
   final String email;
 
   const UserProfileData({
     required this.username,
     required this.crm,
     required this.estado,
-    required this.sexo,
     required this.email,
   });
 
@@ -29,7 +26,6 @@ class UserProfileData {
         'username': username,
         'crm': crm,
         'estados': estado,
-        'sexo': sexo,
         'email': email,
       };
 
@@ -37,7 +33,6 @@ class UserProfileData {
         username: (m['username'] ?? '').toString(),
         crm: (m['crm'] ?? '').toString(),
         estado: (m['estados'] ?? '').toString(),
-        sexo: (m['sexo'] ?? '').toString(),
         email: (m['email'] ?? '').toString(),
       );
 }

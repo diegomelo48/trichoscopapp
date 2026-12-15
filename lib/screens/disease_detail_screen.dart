@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../data/content_data.dart';
+import '../data/references.dart';
 import '../widgets/content_view.dart';
+import '../widgets/references_section.dart';
 import '../widgets/disease_image_card.dart';
 
 /// Equivalente às Activities *Activity.java que usavam ViewPager + TabLayout
@@ -27,7 +29,18 @@ class DiseaseDetailScreen extends StatelessWidget {
         body: TabBarView(
           children: [
             SingleChildScrollView(
-              child: ContentView(blocks: disease.resumo),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ContentView(blocks: disease.resumo),
+                  ReferencesSection(
+                    references: [
+                      ...(diseaseReferences[disease.id] ?? const <Reference>[]),
+                      ...generalReferences,
+                    ],
+                  ),
+                ],
+              ),
             ),
             ListView.builder(
               padding: const EdgeInsets.all(6),

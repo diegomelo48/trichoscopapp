@@ -10,7 +10,6 @@ const List<String> _estados = [
   'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO',
   'RR', 'SC', 'SP', 'SE', 'TO', 'DF',
 ];
-const List<String> _sexos = ['Sexo', 'Masculino', 'Feminino'];
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -25,7 +24,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final _crm = TextEditingController();
   final _password = TextEditingController();
   String _estado = _estados.first;
-  String _sexo = _sexos.first;
   bool _loading = false;
 
   @override
@@ -46,7 +44,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     if (_email.text.trim().isEmpty) return _msg('Email está vazio!');
     if (_crm.text.trim().isEmpty) return _msg('CRM obrigatório!');
     if (_estado == 'UF') return _msg('Estado obrigatório!');
-    if (_sexo == 'Sexo') return _msg('Sexo obrigatório!');
 
     setState(() => _loading = true);
     UserCredential cred;
@@ -72,7 +69,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           username: _username.text.trim(),
           crm: _crm.text.trim(),
           estado: _estado,
-          sexo: _sexo,
           email: _email.text.trim(),
         ),
       );
@@ -129,12 +125,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 12),
-          AuthDropdown(
-            value: _sexo,
-            items: _sexos,
-            onChanged: (v) => setState(() => _sexo = v),
           ),
           const SizedBox(height: 12),
           AuthField(

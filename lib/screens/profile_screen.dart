@@ -17,7 +17,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _username = TextEditingController();
   final _crm = TextEditingController();
   String _estado = kEstados.first;
-  String _sexo = kSexos.first;
 
   bool _loading = true;
   bool _editing = false;
@@ -47,7 +46,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _username.text = d?.username ?? '';
     _crm.text = d?.crm ?? '';
     _estado = kEstados.contains(d?.estado) ? d!.estado : kEstados.first;
-    _sexo = kSexos.contains(d?.sexo) ? d!.sexo : kSexos.first;
   }
 
   Future<void> _load() async {
@@ -73,7 +71,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (_username.text.trim().isEmpty) return _msg('Nome de usuário está vazio!');
     if (_crm.text.trim().isEmpty) return _msg('CRM obrigatório!');
     if (_estado == 'UF') return _msg('Estado obrigatório!');
-    if (_sexo == 'Sexo') return _msg('Sexo obrigatório!');
 
     setState(() => _busy = true);
     try {
@@ -81,7 +78,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         username: _username.text.trim(),
         crm: _crm.text.trim(),
         estado: _estado,
-        sexo: _sexo,
         email: _user?.email ?? '',
       );
       await UserService.save(_user!.uid, d);
@@ -109,7 +105,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: const Text('Excluir conta'),
         content: const Text(
           'Esta ação é permanente. Sua conta e os dados do seu perfil '
-          '(nome, CRM, estado, sexo e e-mail) serão apagados e não poderão '
+          '(nome, CRM, estado e e-mail) serão apagados e não poderão '
           'ser recuperados.',
         ),
         actions: [
@@ -246,14 +242,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         items: kEstados.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
                         onChanged: (v) => setState(() => _estado = v!),
                       ),
-                      const SizedBox(height: 12),
-                      DropdownButtonFormField<String>(
-                        initialValue: _sexo,
-                        isExpanded: true,
-                        decoration: _dec('Sexo', Icons.wc),
-                        items: kSexos.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
-                        onChanged: (v) => setState(() => _sexo = v!),
-                      ),
                       const SizedBox(height: 16),
                       Row(
                         children: [
@@ -289,8 +277,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             _info(Icons.badge_outlined, 'CRM', _data?.crm ?? ''),
                             const Divider(height: 1),
                             _info(Icons.map_outlined, 'Estado', _data?.estado ?? ''),
-                            const Divider(height: 1),
-                            _info(Icons.wc, 'Sexo', _data?.sexo ?? ''),
                           ],
                         ),
                       ),

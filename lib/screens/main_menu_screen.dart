@@ -9,6 +9,7 @@ import 'special_page_screen.dart';
 import 'sobre_screen.dart';
 import 'politica_screen.dart';
 import 'profile_screen.dart';
+import 'references_screen.dart';
 
 class MainMenuScreen extends StatelessWidget {
   const MainMenuScreen({super.key});
@@ -91,16 +92,26 @@ class MainMenuScreen extends StatelessWidget {
                 },
               ),
             ),
-            InkWell(
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const PoliticaScreen()),
-              ),
-              child: const Padding(
-                padding: EdgeInsets.all(14),
-                child: Text(
-                  'Política de Privacidade',
-                  style: TextStyle(color: kBrandDark, decoration: TextDecoration.underline),
-                ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const ReferencesScreen()),
+                    ),
+                    icon: const Icon(Icons.menu_book_outlined, size: 18, color: kBrandDark),
+                    label: const Text('Referências', style: TextStyle(color: kBrandDark)),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PoliticaScreen()),
+                    ),
+                    icon: const Icon(Icons.privacy_tip_outlined, size: 18, color: kBrandDark),
+                    label: const Text('Privacidade', style: TextStyle(color: kBrandDark)),
+                  ),
+                ],
               ),
             ),
           ],
