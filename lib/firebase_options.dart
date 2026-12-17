@@ -1,11 +1,5 @@
-// GENERATED FILE - valores extraídos de android/app/google-services.json.
-//
-// Apenas a configuração Android foi fornecida no projeto original. Se for
-// necessário rodar em iOS ou Web, instale a FlutterFire CLI e rode:
-//   dart pub global activate flutterfire_cli
-//   flutterfire configure
-// Isso irá regenerar este arquivo com as configurações de todas as
-// plataformas a partir do seu projeto Firebase "trichoscopapp".
+// Valores extraídos de android/app/google-services.json e ios/Runner/GoogleService-Info.plist.
+// Para Web, rode `flutterfire configure`.
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
@@ -21,10 +15,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'Configuração iOS não incluída (faltava GoogleService-Info.plist). '
-          'Rode `flutterfire configure` para gerá-la.',
-        );
+        return ios;
       default:
         throw UnsupportedError(
           'DefaultFirebaseOptions não configurado para esta plataforma.',
@@ -38,5 +29,15 @@ class DefaultFirebaseOptions {
     messagingSenderId: '989084731011',
     projectId: 'trichoscopapp',
     storageBucket: 'trichoscopapp.appspot.com',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyBKwFU7zJDteVtv5KWGdXxAWpRCUDUr39E',
+    appId: '1:989084731011:ios:12541c73ff2fe35ee73db6',
+    messagingSenderId: '989084731011',
+    projectId: 'trichoscopapp',
+    storageBucket: 'trichoscopapp.appspot.com',
+    databaseURL: 'https://trichoscopapp-default-rtdb.firebaseio.com',
+    iosBundleId: 'com.caren.trichoscopapp',
   );
 }

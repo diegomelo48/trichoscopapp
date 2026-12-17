@@ -1,19 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'firebase_options.dart';
 import 'theme/app_theme.dart';
 import 'screens/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (kIsWeb) {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  } else {
-    // No Android o google-services.json já inicializa o Firebase nativamente.
-    await Firebase.initializeApp();
+  String? initError;
+  try {
+    await _initFirebase();
+  } catch (e) {
+    initError = e.toString();
   }
-  runApp(const TrichoscopApp());
+  runApp(initError == null
+      ? const TrichoscopApp()
+      : _InitErrorApp(message: initError));
+}
+
+Future<void> _initFirebase() async {
+  if (Firebase.apps.isNotEmpty) return;
+  try {
+    // Config nativa: google-services.json (Android) / GoogleService-Info.plist (iOS)
+    await Firebase.initializeApp();
+  } catch (_) {
+    // Sem config nativa: usa o firebase_options.dart
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  }
 }
 
 class TrichoscopApp extends StatelessWidget {
@@ -26,6 +38,29 @@ class TrichoscopApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       home: const SplashScreen(),
+    );
+  }
+}
+
+/// Mostra o erro na tela em vez de ficar branco, para facilitar o diagnóstico.
+class _InitErrorApp extends StatelessWidget {
+  final String message;
+  const _InitErrorApp({required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: SingleChildScrollView(
+              child: Text('Erro ao iniciar o Firebase:\n\n$message'),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
